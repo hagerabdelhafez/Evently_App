@@ -1,0 +1,22 @@
+{
+  "flutter": {
+    "platforms": {
+      "android": {
+        "default": {
+          "projectId": "event-planning-app-7267f",
+          "appId": "1:442103096640:android:b914746a1463e627ef46a5",
+          "fileOutput": "android/app/google-services.json"
+        }
+      },
+      "dart": {
+        "lib/firebase_options.dart": {
+          "projectId": "event-planning-app-7267f",
+          "configurations": {
+            "android": "1:442103096640:android:b914746a1463e627ef46a5",
+            "ios": "1:442103096640:ios:45ee6fad5ee7cca9ef46a5"
+          }
+        }
+      }
+    }
+  }
+}

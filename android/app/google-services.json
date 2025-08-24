@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "442103096640",
+    "project_id": "event-planning-app-7267f",
+    "storage_bucket": "event-planning-app-7267f.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:442103096640:android:b914746a1463e627ef46a5",
+        "android_client_info": {
+          "package_name": "com.example.event_planning_app"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBRnKCB8F_AmfDfwdV079nQ4BHYi0PY7u0"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

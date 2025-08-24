@@ -1,0 +1,72 @@
+{
+  "language": "Language",
+  "english": "English",
+  "arabic": "Arabic",
+  "theme": "Theme",
+  "dark": "Dark",
+  "light": "Light",
+  "logout": "Logout",
+  "home": "Home",
+  "map": "Map",
+  "add": "Add",
+  "like": "Like",
+  "profile": "Profile",
+  "welcomeBack": "Welcome Back",
+  "en": "EN",
+  "all": "All",
+  "sport": "Sport",
+  "birthday": "Birthday",
+  "meeting": "Meeting",
+  "gaming": "Gaming",
+  "workshop": "Workshop",
+  "bookClub": "Book Club",
+  "exhibition": "Exhibition",
+  "holiday": "Holiday",
+  "eating": "Eating",
+  "search": "Search",
+  "email": "Email",
+  "password": "Password",
+  "forgetPassword": "Forget Password?",
+  "login": "Login",
+  "dontHaveAccount": "Don’t Have an Account?",
+  "createAccount": "Create Account",
+  "or": "Or",
+  "loginWithGoogle": "Login With Google",
+  "pleaseEnterPassword": "Please Enter Password",
+  "pleaseEnterEmail": "Please Enter Email",
+  "passwordMustBe6CharsAtLeast": "Password Must Be 6 Characters At Least",
+  "pleaseEnterValidEmail": "Please Enter a Valid Email",
+  "register": "Register",
+  "name": "Name",
+  "rePassword": "RePassword",
+  "alreadyHaveAccount": "Already Have an Account?",
+"rePasswordDoesNotMatchPassword": "Re-password doesn't match password",
+"loginWithGoogle": "Login with Google",
+"createEvent": "Create Event",
+"eventTitle": "Event Title",
+"title": "Title",
+"description": "Description",
+"eventDescription": "Event Description",
+"eventDate": "Event Date",
+"chooseDate": "Choose Date",
+"eventTime": "Event Time",
+"chooseTime": "Choose Time",
+"location": "Location",
+"chooseEventLocation": "Choose Event Location",
+"addEvent": "Add Event",
+"notEventsfound": "No events found",
+"event_name": "Event_name"
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
