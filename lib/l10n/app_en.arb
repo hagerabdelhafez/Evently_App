@@ -55,7 +55,9 @@
 "chooseEventLocation": "Choose Event Location",
 "addEvent": "Add Event",
 "notEventsfound": "No events found",
-"event_name": "Event_name"
+"event_name": "Event_name",
+"noFavouriteEventsfound": "No favourite events found"
+
 
 
 

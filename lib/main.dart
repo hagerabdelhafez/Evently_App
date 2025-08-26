@@ -17,10 +17,8 @@ import 'firebase_options.dart';
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
 
-  // ✅ تهيئة Firebase
   await Firebase.initializeApp(options: DefaultFirebaseOptions.currentPlatform);
 
-  // ✅ التعامل مع أي Errors تظهر في Flutter
   FlutterError.onError = (FlutterErrorDetails details) {
     FlutterError.presentError(details);
     print("Flutter Error: ${details.exception}");

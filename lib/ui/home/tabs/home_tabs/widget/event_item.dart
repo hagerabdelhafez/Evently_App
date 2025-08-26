@@ -1,18 +1,26 @@
 import 'package:event_planning_app/model/event.dart';
+import 'package:event_planning_app/providers/event_list_provider.dart';
 import 'package:event_planning_app/utils/app_assets.dart';
 import 'package:event_planning_app/utils/app_colors.dart';
 import 'package:event_planning_app/utils/app_styles.dart';
 import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
 
-class EventItem extends StatelessWidget {
-  Event event;
+class EventItem extends StatefulWidget {
+  final Event event;
 
-  EventItem({super.key, required this.event});
+  const EventItem({super.key, required this.event});
 
+  @override
+  State<EventItem> createState() => _EventItemState();
+}
+
+class _EventItemState extends State<EventItem> {
   @override
   Widget build(BuildContext context) {
     var height = MediaQuery.of(context).size.height;
     var width = MediaQuery.of(context).size.width;
+    var eventListProvider = Provider.of<EventListProvider>(context);
 
     return Container(
       height: height * .3,
@@ -23,7 +31,7 @@ class EventItem extends StatelessWidget {
         border: Border.all(color: AppColors.primaryLight, width: 2),
         image: DecorationImage(
           fit: BoxFit.fill,
-          image: AssetImage(event.image),
+          image: AssetImage(widget.event.image),
         ),
       ),
       child: Padding(
@@ -41,16 +49,17 @@ class EventItem extends StatelessWidget {
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
                   Text(
-                    event.dateTime.day.toString(),
+                    widget.event.dateTime.day.toString(),
                     style: AppStyles.bold20Primary,
                   ),
                   Text(
-                    event.dateTime.month.toString(),
+                    widget.event.dateTime.month.toString(),
                     style: AppStyles.bold14primary,
                   ),
                 ],
               ),
             ),
+
             Spacer(),
             Container(
               width: double.infinity,
@@ -64,12 +73,17 @@ class EventItem extends StatelessWidget {
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
                     Expanded(
-                      child: Text(event.title, style: AppStyles.bold14Black),
+                      child: Text(
+                          widget.event.title, style: AppStyles.bold14Black),
                     ),
                     InkWell(
-                      onTap: () {},
-                      child: Image.asset(
-                        AppAssets.heart,
+                      onTap: () {
+                        eventListProvider.updateIsFavourite(widget.event);
+                      },
+                      child: widget.event.isFavorite == true ? Image.asset(
+                          AppAssets.favouriteSelected)
+                          : Image.asset(
+                        AppAssets.like,
                         color: AppColors.primaryLight,
                       ),
                     ),

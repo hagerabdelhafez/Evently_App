@@ -15,4 +15,6 @@ class AppAssets {
   static const String heart = 'assets/images/heart.png';
   static const String google = 'assets/images/google.png';
   static const String location = 'assets/images/location.png';
+  static const String favouriteSelected =
+      'assets/images/icon_favourite_selected.png';
 }
