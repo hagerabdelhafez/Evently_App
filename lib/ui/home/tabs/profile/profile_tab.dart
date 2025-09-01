@@ -36,13 +36,13 @@ class _ProfileTabState extends State<ProfileTab> {
           children: [
             Image.asset(AppAssets.route),
             Padding(
-              padding: const EdgeInsets.all(16.0),
+              padding: const EdgeInsets.all(8.0),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Text('John Safwat', style: AppStyles.bold20White),
+                  Text('John', style: AppStyles.bold20White),
                   Text(
-                    'johnsafwat.route@gmail.com',
+                    'john.route@gmail.com',
                     style: AppStyles.bold14White,
                   ),
                 ],

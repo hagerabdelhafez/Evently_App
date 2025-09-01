@@ -57,106 +57,110 @@ class _OnBoardingScreenState extends State<OnBoardingScreen> {
   Widget build(BuildContext context) {
     return Scaffold(
       body: SafeArea(
-        child: Column(
-          children: [
-            Image.asset(AppAssets.logo),
+        child: Expanded(
+          child: Column(
+            children: [
+              Image.asset(AppAssets.logo),
 
-            Expanded(
-              child: PageView.builder(
-                controller: _controller,
-                itemCount: pages.length,
-                onPageChanged: (index) {
-                  setState(() {
-                    _currentPage = index;
-                  });
-                },
-                itemBuilder: (context, index) {
-                  return Column(
-                    mainAxisAlignment: MainAxisAlignment.center,
-                    children: [
-                      Image.asset(pages[index].image, height: 250),
-                      const SizedBox(height: 30),
-                      Text(
-                        pages[index].title,
-                        style: TextStyle(
-                          color: AppColors.primaryLight,
-                          fontSize: 24,
-                          fontWeight: FontWeight.bold,
-                        ),
-                      ),
-                      const SizedBox(height: 15),
-                      Padding(
-                        padding: const EdgeInsets.symmetric(horizontal: 20),
-                        child: Text(
-                          pages[index].description,
-                          textAlign: TextAlign.center,
+              Expanded(
+                child: PageView.builder(
+                  controller: _controller,
+                  itemCount: pages.length,
+                  onPageChanged: (index) {
+                    setState(() {
+                      _currentPage = index;
+                    });
+                  },
+                  itemBuilder: (context, index) {
+                    return Column(
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      children: [
+                        Image.asset(pages[index].image, height: 250),
+                        const SizedBox(height: 30),
+                        Text(
+                          pages[index].title,
                           style: TextStyle(
-                            fontSize: 16,
-                            color: AppColors.blackColor,
+                            color: AppColors.primaryLight,
+                            fontSize: 24,
+                            fontWeight: FontWeight.bold,
                           ),
                         ),
-                      ),
-                    ],
-                  );
-                },
+                        const SizedBox(height: 15),
+                        Padding(
+                          padding: const EdgeInsets.symmetric(horizontal: 20),
+                          child: Text(
+                            pages[index].description,
+                            textAlign: TextAlign.center,
+                            style: TextStyle(
+                              fontSize: 10,
+                              color: AppColors.blackColor,
+                            ),
+                          ),
+                        ),
+                      ],
+                    );
+                  },
+                ),
               ),
-            ),
 
-            // Dots Indicator
-            Row(
-              mainAxisAlignment: MainAxisAlignment.center,
-              children: List.generate(
-                pages.length,
-                (index) => Container(
-                  margin: EdgeInsets.symmetric(horizontal: 4),
-                  height: 8,
-                  width: _currentPage == index ? 20 : 8,
-                  decoration: BoxDecoration(
-                    color: _currentPage == index ? Colors.blue : Colors.grey,
-                    borderRadius: BorderRadius.circular(8),
+              // Dots Indicator
+              Row(
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: List.generate(
+                  pages.length,
+                  (index) => Container(
+                    margin: EdgeInsets.symmetric(horizontal: 2),
+                    height: 8,
+                    width: _currentPage == index ? 20 : 8,
+                    decoration: BoxDecoration(
+                      color: _currentPage == index ? Colors.blue : Colors.grey,
+                      borderRadius: BorderRadius.circular(8),
+                    ),
                   ),
                 ),
               ),
-            ),
 
-            const SizedBox(height: 20),
+              const SizedBox(height: 20),
 
-            // Buttons
-            Padding(
-              padding: const EdgeInsets.all(16.0),
-              child: Row(
-                mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                children: [
-                  TextButton(
-                    onPressed: () {
-                      // TODO: Navigate to Login Screen
-                      print("Skip pressed");
-                    },
-                    child: Text("Skip"),
-                  ),
-                  ElevatedButton(
-                    onPressed: () {
-                      if (_currentPage == pages.length - 1) {
-                        print("Get Started pressed");
-                        Navigator.pushReplacementNamed(
-                          context,
-                          AppRoutes.loginRouteName,
-                        );
-                      } else {
-                        _controller.nextPage(
-                          duration: Duration(milliseconds: 400),
-                          curve: Curves.bounceInOut,
-                        );
-                      }
-                    },
-                    child: Text(
-                      _currentPage == pages.length - 1 ? "Get Started" : "Next",
+              // Buttons
+              Padding(
+                padding: const EdgeInsets.all(16.0),
+                child: Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  children: [
+                    TextButton(
+                      onPressed: () {
+                        // TODO: Navigate to Login Screen
+                        print("Skip pressed");
+                      },
+                      child: Text("Skip"),
                     ),
-                  ),
-                ],
+                    ElevatedButton(
+                      onPressed: () {
+                        if (_currentPage == pages.length - 1) {
+                          print("Get Started pressed");
+                          Navigator.pushReplacementNamed(
+                            context,
+                            AppRoutes.loginRouteName,
+                          );
+                        } else {
+                          _controller.nextPage(
+                            duration: Duration(milliseconds: 400),
+                            curve: Curves.bounceInOut,
+                          );
+                        }
+                      },
+                      child: Text(
+                        _currentPage == pages.length - 1
+                            ? "Get Started"
+                            : "Next",
+                      ),
+                    ),
+                  ],
+                ),
               ),
-            ),
-          ],
+            ],
+          ),
         ),
       ),
     );

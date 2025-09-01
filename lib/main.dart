@@ -10,15 +10,16 @@ import 'package:event_planning_app/ui/home/home_screen.dart';
 import 'package:event_planning_app/ui/home/tabs/manager/app_manager.dart';
 import 'package:event_planning_app/utils/app_routes.dart';
 import 'package:event_planning_app/utils/app_theme.dart';
+import 'package:event_planning_app/utils/splash_screen.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 import 'package:provider/provider.dart';
 
 import 'event_details/event_details_screen.dart';
 import 'event_details/event_edit_screen.dart';
 import 'model/event_data.dart';
 import 'model/on_boarding.dart';
-import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -50,6 +51,8 @@ class MyApp extends StatelessWidget {
       initialRoute: AppRoutes.splashScreenRouteName,
 
       routes: {
+        AppRoutes.splashScreenRouteName: (context) => SplashView(),
+
         AppRoutes.onBoardingRouteName: (context) => OnBoardingScreen(),
         AppRoutes.homeRouteName: (context) => const HomeScreen(),
         AppRoutes.loginRouteName: (context) => const LoginScreen(),
