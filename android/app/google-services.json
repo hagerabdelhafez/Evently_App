@@ -12,7 +12,20 @@
           "package_name": "com.example.event_planning_app"
         }
       },
-      "oauth_client": [],
+      "oauth_client": [
+        {
+          "client_id": "442103096640-n0afqvfn7dq02r85ck1m06ul4hm8irbe.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.example.event_planning_app",
+            "certificate_hash": "12e62de16a05e63cd69315025eab21bb3d3b46b5"
+          }
+        },
+        {
+          "client_id": "442103096640-5ottb20q99dio5bc5ibsrd297qtct5h5.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
       "api_key": [
         {
           "current_key": "AIzaSyBRnKCB8F_AmfDfwdV079nQ4BHYi0PY7u0"
@@ -20,7 +33,19 @@
       ],
       "services": {
         "appinvite_service": {
-          "other_platform_oauth_client": []
+          "other_platform_oauth_client": [
+            {
+              "client_id": "442103096640-5ottb20q99dio5bc5ibsrd297qtct5h5.apps.googleusercontent.com",
+              "client_type": 3
+            },
+            {
+              "client_id": "442103096640-h09ulvb1acdnmab8n0cdu2bcd6bjk4jj.apps.googleusercontent.com",
+              "client_type": 2,
+              "ios_info": {
+                "bundle_id": "com.example.eventPlanningApp"
+              }
+            }
+          ]
         }
       }
     }

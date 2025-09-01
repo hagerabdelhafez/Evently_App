@@ -1,13 +1,15 @@
 import 'package:event_planning_app/firebase_utils.dart';
-import 'package:event_planning_app/model/event.dart';
+import 'package:event_planning_app/model/event_data.dart';
 import 'package:event_planning_app/providers/app_theme_provider.dart';
 import 'package:event_planning_app/providers/event_list_provider.dart';
 import 'package:event_planning_app/ui/home/add_event/widget/date_or_time_widget.dart';
 import 'package:event_planning_app/ui/home/tabs/home_tabs/widget/event_tab_item.dart';
+import 'package:event_planning_app/ui/home/tabs/manager/app_manager.dart';
 import 'package:event_planning_app/ui/home/tabs/widgets/custom_elevated_buttons.dart';
 import 'package:event_planning_app/ui/home/tabs/widgets/custom_text_form_field.dart';
 import 'package:event_planning_app/utils/app_assets.dart';
 import 'package:event_planning_app/utils/app_colors.dart';
+import 'package:event_planning_app/utils/app_routes.dart';
 import 'package:event_planning_app/utils/app_styles.dart';
 import 'package:event_planning_app/utils/toast_utils.dart';
 import 'package:flutter/material.dart';
@@ -30,8 +32,15 @@ class _AddEventState extends State<AddEvent> {
   String selectedImage = '';
   String selectedName = '';
   late EventListProvider eventListProvider;
+  late AppProvider appProvider;
 
   var formKey = GlobalKey<FormState>();
+
+  @override
+  void initState() {
+    super.initState();
+    AppProvider appProvider = Provider.of<AppProvider>(context, listen: false);
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -55,13 +64,13 @@ class _AddEventState extends State<AddEvent> {
     List<String> eventImagesList = [
       AppAssets.sport,
       AppAssets.birthday,
+      AppAssets.meeting,
+      AppAssets.gaming,
+      AppAssets.workshop,
       AppAssets.book,
-      AppAssets.sport,
-      AppAssets.book,
-      AppAssets.birthday,
-      AppAssets.sport,
-      AppAssets.book,
-      AppAssets.birthday,
+      AppAssets.exhibition,
+      AppAssets.holiday,
+      AppAssets.eating,
     ];
 
     selectedImage = eventImagesList[selectedIndex];
@@ -202,31 +211,47 @@ class _AddEventState extends State<AddEvent> {
                     borderRadius: BorderRadius.circular(16),
                     border: Border.all(color: AppColors.primaryLight, width: 1),
                   ),
-                  child: Row(
-                    children: [
-                      Container(
-                        margin: EdgeInsets.symmetric(horizontal: width * .02),
-                        decoration: BoxDecoration(
-                          borderRadius: BorderRadius.circular(8),
-                          color: AppColors.primaryLight,
-                        ),
-                        padding: EdgeInsets.all(8),
-                        child: Icon(
-                          Icons.location_disabled,
-                          color: Colors.white,
-                        ),
-                      ),
-                      SizedBox(width: 10),
-                      Text(
-                        AppLocalizations.of(context)!.chooseEventLocation,
-                        style: AppStyles.medium16Primary,
-                      ),
-                      Spacer(),
-                      Icon(
-                        Icons.arrow_back_ios_rounded,
-                        color: AppColors.primaryLight,
-                      ),
-                    ],
+                  child: Consumer<AppProvider>(
+                    builder:
+                        (BuildContext context, Provider, child) =>
+                            OutlinedButton(
+                              onPressed: () {
+                                Navigator.of(
+                                  context,
+                                ).pushNamed(AppRoutes.pickMapRouteName);
+                              },
+                              child: Row(
+                                children: [
+                                  Container(
+                                    margin: EdgeInsets.symmetric(
+                                      horizontal: width * .02,
+                                    ),
+                                    decoration: BoxDecoration(
+                                      borderRadius: BorderRadius.circular(8),
+                                      color: AppColors.primaryLight,
+                                    ),
+                                    padding: EdgeInsets.all(8),
+                                    child: Icon(
+                                      Icons.location_disabled,
+                                      color: Colors.white,
+                                    ),
+                                  ),
+                                  SizedBox(width: 10),
+                                  Text(
+                                    AppLocalizations.of(
+                                      context,
+                                    )!.chooseEventLocation,
+
+                                    style: AppStyles.medium16Primary,
+                                  ),
+                                  Spacer(),
+                                  Icon(
+                                    Icons.arrow_forward_ios,
+                                    color: AppColors.primaryLight,
+                                  ),
+                                ],
+                              ),
+                            ),
                   ),
                 ),
                 SizedBox(height: height * .02),

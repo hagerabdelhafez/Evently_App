@@ -1,9 +1,12 @@
 import 'package:event_planning_app/ui/home/tabs/widgets/custom_elevated_buttons.dart';
 import 'package:event_planning_app/ui/home/tabs/widgets/custom_text_form_field.dart';
+import 'package:event_planning_app/utils/FirebaseAuthenticationUtils.dart';
 import 'package:event_planning_app/utils/app_assets.dart';
 import 'package:event_planning_app/utils/app_colors.dart';
 import 'package:event_planning_app/utils/app_routes.dart';
 import 'package:event_planning_app/utils/app_styles.dart';
+import 'package:event_planning_app/utils/dialog_utils.dart';
+import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 
@@ -15,11 +18,9 @@ class LoginScreen extends StatefulWidget {
 }
 
 class _LoginScreenState extends State<LoginScreen> {
-  var formKey = GlobalKey<FormState>();
-
-  TextEditingController? emailController = TextEditingController();
-
-  TextEditingController? passwordController = TextEditingController();
+  final GlobalKey<FormState> formKey = GlobalKey<FormState>();
+  final TextEditingController emailController = TextEditingController();
+  final TextEditingController passwordController = TextEditingController();
 
   @override
   Widget build(BuildContext context) {
@@ -50,7 +51,7 @@ class _LoginScreenState extends State<LoginScreen> {
                           return AppLocalizations.of(context)!.pleaseEnterEmail;
                         }
                         final bool emailValid = RegExp(
-                          r"^[a-zA-Z0-9.a-zA-Z0-9.!#$%&'*+-/=?^_`{|}~]+@[a-zA-Z0-9]+\.[a-zA-Z]+",
+                          r"^[a-zA-Z0-9.a-zA-Z0-9!#$%&'*+-/=?^_`{|}~]+@[a-zA-Z0-9]+\.[a-zA-Z]+",
                         ).hasMatch(text.trim());
                         if (!emailValid) {
                           return AppLocalizations.of(
@@ -165,7 +166,7 @@ class _LoginScreenState extends State<LoginScreen> {
                       icon: true,
                       iconWidget: Image.asset(AppAssets.google),
                       onPressed: () {
-                        login();
+                        FirebaseAuthenticationUtils.loginWithGoogle(context);
                       },
                       text: AppLocalizations.of(context)!.loginWithGoogle,
                     ),
@@ -179,9 +180,71 @@ class _LoginScreenState extends State<LoginScreen> {
     );
   }
 
-  void login() {
-    if (formKey.currentState?.validate() == true) {
-      Navigator.of(context).pushNamed(AppRoutes.homeRouteName);
+  Future<void> login() async {
+    if (formKey.currentState?.validate() != true) return;
+
+    // Show loading
+    DialogUtils.showLoading(context: context, loadingText: '');
+
+    try {
+      // Firebase login
+      final credential = await FirebaseAuth.instance.signInWithEmailAndPassword(
+        email: emailController.text.trim(),
+        password: passwordController.text.trim(),
+      );
+
+      // Hide loading
+      DialogUtils.hideLoading(context: context);
+
+      // Navigate to Home Screen
+      Navigator.of(context).pushReplacementNamed(AppRoutes.homeRouteName);
+
+      print('Logged in user ID: ${credential.user?.uid ?? ""}');
+    } on FirebaseAuthException catch (e) {
+      // Hide loading
+      DialogUtils.hideLoading(context: context);
+
+      String errorMessage = '';
+
+      // Handle FirebaseAuth errors
+      switch (e.code) {
+        case 'user-not-found':
+          errorMessage = 'No user found for that email.';
+          break;
+        case 'wrong-password':
+          errorMessage = 'Wrong password provided.';
+          break;
+        case 'network-request-failed':
+          errorMessage =
+              'Network error, please check your internet connection.';
+          break;
+        case 'invalid-email':
+          errorMessage = 'The email address is badly formatted.';
+          break;
+        case 'invalid-credential':
+          errorMessage = 'The supplied credential is incorrect or expired.';
+          break;
+        default:
+          errorMessage = e.message ?? 'An unknown error occurred.';
+      }
+
+      // Show error message
+      DialogUtils.showMassage(
+        context: context,
+        massage: errorMessage,
+        title: 'Error',
+        posActionName: 'OK',
+      );
+    } catch (e) {
+      // Hide loading for any other exception
+      DialogUtils.hideLoading(context: context);
+
+      DialogUtils.showMassage(
+        context: context,
+        massage: e.toString(),
+        title: 'Error',
+        posActionName: 'OK',
+      );
     }
   }
 }

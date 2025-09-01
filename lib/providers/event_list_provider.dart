@@ -5,7 +5,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 
 import '../firebase_utils.dart';
-import '../model/event.dart';
+import '../model/event_data.dart';
 
 class EventListProvider extends ChangeNotifier {
   List<Event> eventList = [];

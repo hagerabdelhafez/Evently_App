@@ -38,6 +38,7 @@ class _ProfileTabState extends State<ProfileTab> {
             Padding(
               padding: const EdgeInsets.all(16.0),
               child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text('John Safwat', style: AppStyles.bold20White),
                   Text(
@@ -53,24 +54,23 @@ class _ProfileTabState extends State<ProfileTab> {
       body: Padding(
         padding: EdgeInsets.symmetric(
           horizontal: width * .04,
-          vertical: height * .04,
+          vertical: height * .02,
         ),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
+            // Language Section
             Text(
               AppLocalizations.of(context)!.language,
               style: Theme.of(context).textTheme.headlineLarge,
             ),
             Container(
-              margin: EdgeInsets.symmetric(vertical: height * .02),
-
+              margin: EdgeInsets.symmetric(vertical: height * .01),
               padding: EdgeInsets.symmetric(vertical: height * .01),
               decoration: BoxDecoration(
                 borderRadius: BorderRadius.circular(16),
                 border: Border.all(color: AppColors.primaryLight, width: 2),
               ),
-
               child: InkWell(
                 onTap: () {
                   showLanguageBottomSheet();
@@ -97,19 +97,19 @@ class _ProfileTabState extends State<ProfileTab> {
               ),
             ),
             SizedBox(height: height * .02),
+
+            // Theme Section
             Text(
               AppLocalizations.of(context)!.theme,
               style: Theme.of(context).textTheme.headlineLarge,
             ),
             Container(
-              margin: EdgeInsets.symmetric(vertical: height * .02),
-
+              margin: EdgeInsets.symmetric(vertical: height * .01),
               padding: EdgeInsets.symmetric(vertical: height * .01),
               decoration: BoxDecoration(
                 borderRadius: BorderRadius.circular(16),
                 border: Border.all(color: AppColors.primaryLight, width: 2),
               ),
-
               child: InkWell(
                 onTap: () {
                   showThemeBottomSheet();
@@ -125,7 +125,6 @@ class _ProfileTabState extends State<ProfileTab> {
                             : themeProvider.appTheme == ThemeMode.dark
                             ? AppLocalizations.of(context)!.dark
                             : AppLocalizations.of(context)!.dark,
-
                         style: AppStyles.bold20Primary,
                       ),
                       Icon(
@@ -138,7 +137,12 @@ class _ProfileTabState extends State<ProfileTab> {
                 ),
               ),
             ),
+            SizedBox(height: height * .02),
+
+            // Spacer for layout balance
             Spacer(),
+
+            // Logout Button
             ElevatedButton(
               style: ElevatedButton.styleFrom(
                 backgroundColor: AppColors.redColor,

@@ -3,6 +3,8 @@ import 'package:event_planning_app/ui/home/tabs/widgets/custom_text_form_field.d
 import 'package:event_planning_app/utils/app_assets.dart';
 import 'package:event_planning_app/utils/app_colors.dart';
 import 'package:event_planning_app/utils/app_styles.dart';
+import 'package:event_planning_app/utils/dialog_utils.dart';
+import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 
@@ -74,7 +76,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
                         return AppLocalizations.of(context)!.pleaseEnterEmail;
                       }
                       final bool emailValid = RegExp(
-                        r"^[a-zA-Z0-9.a-zA-Z0-9.!#$%&'*+-/=?^_`{|}~]+@[a-zA-Z0-9]+\.[a-zA-Z]+",
+                        r"^[a-zA-Z0-9.a-zA-Z0-9!#$%&'*+-/=?^_`{|}~]+@[a-zA-Z0-9]+\.[a-zA-Z]+",
                       ).hasMatch(text.trim());
                       if (!emailValid) {
                         return AppLocalizations.of(
@@ -168,9 +170,65 @@ class _RegisterScreenState extends State<RegisterScreen> {
     );
   }
 
-  void register() {
+  Future<void> register() async {
     if (formKey.currentState?.validate() == true) {
-      Navigator.of(context).pushNamed(AppRoutes.homeRouteName);
+      //Navigator.of(context).pushNamed(AppRoutes.homeRouteName);
+      //todo show loading
+      DialogUtils.showLoading(context: context, loadingText: 'loading...');
+      try {
+        final credential = await FirebaseAuth.instance
+            .createUserWithEmailAndPassword(
+          email: emailController!.text,
+          password: passwordController!.text,
+        );
+        //todo hide loading
+        DialogUtils.hideLoading(context: context);
+        //todo show massage
+        DialogUtils.showMassage(
+            context: context,
+            massage: 'register successfully',
+            title: 'success',
+            posActionName: 'ok',
+            posAction: () {
+              Navigator.of(context).pushReplacementNamed(
+                  AppRoutes.homeRouteName);
+            }
+        );
+
+        print('id:${credential.user?.uid ?? ""}');
+      } on FirebaseAuthException catch (e) {
+        if (e.code == 'weak-password') {
+          //todo hide loading
+          DialogUtils.hideLoading(context: context);
+          //todo show massage
+          DialogUtils.showMassage(
+              context: context,
+              massage: 'The password provided is too weak.',
+              title: 'error',
+              posActionName: 'ok'
+          );
+        } else if (e.code == 'email-already-in-use') {
+          //todo hide loading
+          DialogUtils.hideLoading(context: context);
+          //todo show massage
+          DialogUtils.showMassage(
+              context: context,
+              massage: 'The account already exists for that email.',
+              title: 'error',
+              posActionName: 'ok'
+          );
+        }
+      } catch (e) {
+        //todo hide loading
+        DialogUtils.hideLoading(context: context);
+        //todo show massage
+        DialogUtils.showMassage(
+            context: context,
+            massage: e.toString(),
+            title: 'error',
+            posActionName: 'ok'
+        );
+      }
     }
   }
 }

@@ -54,9 +54,8 @@
   "chooseEventLocation": "اختر موقع الحدث",
   "addEvent": "إضافة حدث",
   "notEventsfound": "لا توجد أحداث",
-  "eventname": "اسم الحدث",
-  "noFavouriteEventsfound": "لا توجد أحداث مفضلة"
-
-
-
+  "event_name": "اسم الحدث",
+  "noFavouriteEventsfound": "لا توجد أحداث مفضلة",
+  "editDetails": "تعديل البيانات",
+  "editevent": "تعديل الحدث"
 }

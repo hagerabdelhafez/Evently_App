@@ -1,4 +1,4 @@
-import 'package:event_planning_app/model/event.dart';
+import 'package:event_planning_app/model/event_data.dart';
 import 'package:event_planning_app/providers/event_list_provider.dart';
 import 'package:event_planning_app/utils/app_assets.dart';
 import 'package:event_planning_app/utils/app_colors.dart';
@@ -22,7 +22,9 @@ class _EventItemState extends State<EventItem> {
     var width = MediaQuery.of(context).size.width;
     var eventListProvider = Provider.of<EventListProvider>(context);
 
-    return Container(
+    return
+
+      Container(
       height: height * .3,
 
       margin: EdgeInsets.symmetric(horizontal: width * .04),
@@ -94,6 +96,6 @@ class _EventItemState extends State<EventItem> {
           ],
         ),
       ),
-    );
+      );
   }
 }

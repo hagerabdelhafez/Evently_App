@@ -40,35 +40,22 @@
   "name": "Name",
   "rePassword": "RePassword",
   "alreadyHaveAccount": "Already Have an Account?",
-"rePasswordDoesNotMatchPassword": "Re-password doesn't match password",
-"loginWithGoogle": "Login with Google",
-"createEvent": "Create Event",
-"eventTitle": "Event Title",
-"title": "Title",
-"description": "Description",
-"eventDescription": "Event Description",
-"eventDate": "Event Date",
-"chooseDate": "Choose Date",
-"eventTime": "Event Time",
-"chooseTime": "Choose Time",
-"location": "Location",
-"chooseEventLocation": "Choose Event Location",
-"addEvent": "Add Event",
-"notEventsfound": "No events found",
-"event_name": "Event_name",
-"noFavouriteEventsfound": "No favourite events found"
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+  "rePasswordDoesNotMatchPassword": "Re-password doesn't match password",
+  "createEvent": "Create Event",
+  "eventTitle": "Event Title",
+  "title": "Title",
+  "description": "Description",
+  "eventDescription": "Event Description",
+  "eventDate": "Event Date",
+  "chooseDate": "Choose Date",
+  "eventTime": "Event Time",
+  "chooseTime": "Choose Time",
+  "location": "Location",
+  "chooseEventLocation": "Choose Event Location",
+  "addEvent": "Add Event",
+  "notEventsfound": "No events found",
+  "event_name": "Event Name",
+  "noFavouriteEventsfound": "No favourite events found",
+  "editDetails": "Edit Details",
+  "editevent": "Edit Event"
 }

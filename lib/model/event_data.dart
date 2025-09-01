@@ -1,3 +1,5 @@
+import 'package:cloud_firestore/cloud_firestore.dart';
+
 class Event {
   //model or dataclass
   static const String collectionName = 'Events';
@@ -9,6 +11,8 @@ class Event {
   DateTime dateTime;
   String time;
   bool isFavorite;
+  double lat;
+  double long;
 
   //constructor
   Event({
@@ -20,6 +24,8 @@ class Event {
     required this.dateTime,
     required this.time,
     this.isFavorite = false,
+    this.lat = 0.0,
+    this.long = 0.0,
   });
 
   //todo json to object
@@ -33,6 +39,8 @@ class Event {
         dateTime: DateTime.fromMillisecondsSinceEpoch(data['dateTime']),
         time: data['time'],
         isFavorite: data['isFavorite'],
+        lat: (data['lat'] ?? 0).toDouble(),
+        long: (data['long'] ?? 0).toDouble(),
       );
 
   //todo object to json
@@ -47,6 +55,8 @@ class Event {
       'dateTime': dateTime.millisecondsSinceEpoch,
       'time': time,
       'isFavorite': isFavorite,
+      'lat': lat,
+      'long': long,
     };
   }
 }

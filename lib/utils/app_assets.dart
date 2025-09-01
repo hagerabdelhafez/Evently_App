@@ -1,3 +1,5 @@
+import 'dart:core';
+
 class AppAssets {
   //images
   static const String route = 'assets/images/Route.png';
@@ -5,6 +7,16 @@ class AppAssets {
   static const String logo = 'assets/images/Logo.png';
   static const String sport = 'assets/images/sport.png';
   static const String book = 'assets/images/book.png';
+  static const String eating = 'assets/images/eating.png';
+  static const String exhibition = 'assets/images/exhibition.png';
+  static const String gaming = 'assets/images/gaming.png';
+  static const String holiday = 'assets/images/holiday.png';
+  static const String meeting = 'assets/images/meeting.png';
+  static const String workshop = 'assets/images/workshop.png';
+  static const String one = 'assets/images/one.png';
+  static const String two = 'assets/images/two.png';
+  static const String three = 'assets/images/three.png';
+  static const String four = 'assets/images/four.png';
 
   //icons
   static const String home = 'assets/images/home.png';
